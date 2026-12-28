@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohnish Krishna</title>
+<meta name="description" content="Mohnish Krishna, final-year Computer Science student working on computer vision, LLMs and RAG. Projects, measured results and resume.">
+<meta property="og:title" content="Mohnish Krishna, AI and machine learning">
+<meta property="og:description" content="Computer vision, LLM and RAG projects with measured results.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="name" href="#home">Mohnish Krishna</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+    <a href="resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <h1>I build machine learning systems and measure where they fail</h1>
+    <p class="lede">I’m Mohnish Krishna, a final-year Computer Science student at Amrita Vishwa Vidyapeetham. I work on computer vision, LLM applications and RAG, and I’m looking for an AI/ML role.</p>
+    <p class="actions">
+      <a class="btn" href="resume.pdf">View resume</a>
+      <a class="btn line" href="mailto:mohnishkrishna1225@gmail.com">Email me</a>
+      <a class="btn line" href="https://github.com/mohnishkrishna-saikumar-mk9">GitHub</a>
+    </p>
+  </div>
+  <figure>
+    <img src="images/pothole-detection.jpg" width="456" height="418" alt="Indian road photo with a detection box around cracked asphalt, labelled alligator crack 0.7">
+    <figcaption>PotholeSpotter output, from my India-only training run. Photo: <a href="https://github.com/sekilab/RoadDamageDetector">RDD2022</a>, CC BY-SA 4.0, cropped.</figcaption>
+  </figure>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+
+  <article>
+    <div class="visual chart" role="img" aria-label="Detection score before and after fine-tuning. Indian dashcam videos: 0.028 before, 0.206 after. Indian road photos: 0.370 before, 0.365 after. Road photos from all countries: 0.571 before, 0.467 after.">
+      <p class="key"><span>First model</span><span>After fine-tuning</span></p>
+      <h4>Indian dashcam videos</h4>
+      <div style="--v:2.8%">0.028</div><div class="new" style="--v:20.6%">0.206</div>
+      <h4>Indian road photos</h4>
+      <div style="--v:37%">0.370</div><div class="new" style="--v:36.5%">0.365</div>
+      <h4>Road photos, all countries</h4>
+      <div style="--v:57.1%">0.571</div><div class="new" style="--v:46.7%">0.467</div>
+      <p class="note">mAP50, from 0 to 1. Higher is better.</p>
+    </div>
+    <div class="text">
+      <h3>PotholeSpotter</h3>
+      <p class="sub">Road damage detection, December 2026</p>
+      <p>A YOLO26-nano detector, fine-tuned on 29,000 road photos, that finds potholes and three kinds of cracks and gives each video a road health score.</p>
+      <p>It missed almost everything on Indian dashcam video. I also found that 89 of that dataset’s 93 test videos appeared in its training data. I split it again by video and retrained, which raised the dashcam score about seven times. It still misses about 3 in 4 potholes there.</p>
+      <p class="result"><b>51.5 ms</b> per image on a laptop CPU</p>
+      <p class="stack">Python, Ultralytics YOLO, PyTorch, OpenCV, pytest</p>
+      <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/potholespotter">PotholeSpotter on GitHub</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="visual"><img src="images/ask-your-data.jpg" width="800" height="500" loading="lazy" alt="Ask Your Data showing generated SQL and a bar chart of IPL batters by sixes"></div>
+    <div class="text">
+      <h3>Ask Your Data</h3>
+      <p class="sub">Text-to-SQL app and benchmark, November 2026</p>
+      <p>Ask a question in plain English and a language model writes the SQL. Guardrails parse every query and allow only a single read-only SELECT before it reaches PostgreSQL.</p>
+      <p>To measure it, I wrote a 160-question benchmark over 8 databases. Example queries and a metric glossary raised accuracy from 78%.</p>
+      <p class="result"><b>86%</b> execution accuracy on 160 questions</p>
+      <p class="stack">Python, PostgreSQL, sqlglot, Streamlit, LLM APIs, pytest</p>
+      <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/ask-your-data">Ask Your Data on GitHub</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="visual"><img src="images/traffic-sign-results.jpg" width="1300" height="544" loading="lazy" alt="Bar chart comparing recognition accuracy of four approaches across five tests"></div>
+    <div class="text">
+      <h3>Traffic Sign Recognition</h3>
+      <p class="sub">Team of four, December 2026</p>
+      <p>Cleaning up a poor photo can make a sign harder to recognise. This system checks photo quality first, then enhances only when validation showed that it helps.</p>
+      <p>On photos with one problem it matches the usual approach while leaving 59% of them untouched, instead of 13%. With haze and noise together it avoids that approach’s drop to 35%, though enhancing everything scores higher there.</p>
+      <p class="result"><b>94.6%</b> accuracy on photos with one problem</p>
+      <p class="stack">Python, CNN, XGBoost, image enhancement</p>
+      <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/Traffic-Sign-Recognition">Traffic Sign Recognition on GitHub</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="visual"><img src="images/paper-insight.jpg" width="1300" height="641" loading="lazy" alt="Paper Insight chat answer with a confidence score and the source paper listed"></div>
+    <div class="text">
+      <h3>Paper Insight</h3>
+      <p class="sub">RAG research assistant, May to September 2026</p>
+      <p>Upload research papers, ask questions, and get answers that cite the passages used. Papers are parsed, split into chunks, embedded with MiniLM and searched with FAISS on your own machine.</p>
+      <p class="stack">Python, FastAPI, Next.js, LangChain, FAISS, sentence-transformers</p>
+      <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/paper-insight-web">Paper Insight on GitHub</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="visual"><img src="images/srs-qualicheck.jpg" width="1261" height="796" loading="lazy" alt="SRS QualiCheck report with a quality score of 89 and a breakdown of issues"></div>
+    <div class="text">
+      <h3>SRS QualiCheck</h3>
+      <p class="sub">Requirement quality classifier, February to March 2026</p>
+      <p>Flags ambiguous, incomplete and inconsistent software requirements with a TF-IDF and linear SVM classifier. A language model then suggests a clearer version of each one.</p>
+      <p class="result"><b>0.947</b> F1 on 3,075 test requirements</p>
+      <p class="stack">Python, Scikit-learn, Flask, OpenRouter API</p>
+      <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/SRS-QualiCheck">SRS QualiCheck on GitHub</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="visual"><img src="images/ghost-macro-recorder.jpg" width="1300" height="734" loading="lazy" alt="Ghost Macro Recorder main window with a recorded timeline and list of steps"></div>
+    <div class="text">
+      <h3>Ghost Macro Recorder</h3>
+      <p class="sub">Desktop app for Windows and Mac, 2026</p>
+      <p>Records clicks and keys once, then replays them inside one app in the background while you keep working. It is free, released with installers, and has no analytics or telemetry.</p>
+      <p class="stack">Python</p>
+      <p><a class="go" href="https://ghostmacrorecorder.pages.dev">Visit the app website</a> <a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/GhostMacroRecorder">Code on GitHub</a></p>
+    </div>
+  </article>
+
+  <div class="other">
+    <h3>Other work</h3>
+    <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/aadhaar-security-framework">Identity Shield</a> A research prototype with five identity checks in sequence, including liveness, face and fingerprint matching.</p>
+    <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/Pseudo-Code-to-Source-Code-Compiler-">Pseudocode compiler</a> Translates readable pseudocode into C, C++ and Java, from lexer to code generation.</p>
+    <p><a class="go" href="https://github.com/mohnishkrishna-saikumar-mk9/Door-Locking-System">Door Locking System</a> Simulates a six-digit PIN lock in Python, checking and changing the PIN through a JFLAP automaton.</p>
+  </div>
+</section>
+
+<section class="background" id="background">
+  <div>
+    <h2>Background</h2>
+    <dl>
+      <div><dt>Education</dt><dd><strong>B.Tech in Computer Science and Engineering</strong><br>Amrita Vishwa Vidyapeetham, 2023 to 2027<br>CGPA 7.51 out of 10</dd></div>
+      <div><dt>Certifications</dt><dd>AWS Certified Cloud Practitioner<br>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</dd></div>
+      <div><dt>Languages</dt><dd>Python, Java, C</dd></div>
+      <div><dt>Machine learning</dt><dd>Computer vision, deep learning, NLP, LLMs, RAG, model evaluation</dd></div>
+      <div><dt>Libraries</dt><dd>Ultralytics YOLO (PyTorch), OpenCV, Scikit-learn, pandas, FAISS, LangChain, FastAPI</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub, Kaggle GPU notebooks, pytest, Node.js, Tricentis Tosca (beginner)</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>Hiring for an AI/ML role?</h2>
+    <p><a class="mail" href="mailto:mohnishkrishna1225@gmail.com">mohnishkrishna1225@gmail.com</a></p>
+    <p class="actions">
+      <a class="btn" href="resume.pdf">View resume</a>
+      <a class="btn line" href="https://www.linkedin.com/in/g-mohnish-krishna-sai-kumar">LinkedIn</a>
+      <a class="btn line" href="https://github.com/mohnishkrishna-saikumar-mk9">GitHub</a>
+    </p>
+    <p class="full">Grandhi Mohnish Krishna Sai Kumar</p>
+  </div>
+</footer>
+</body>
+</html>
